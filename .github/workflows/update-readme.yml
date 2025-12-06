@@ -1,0 +1,32 @@
+name: Update README
+
+on:
+  schedule:
+    - cron: '0 0 * * 0' # Weekly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Update Contributors
+        uses: akhilmhdh/contributors-readme-action@83ea0b4f1ac928fbfe88b9e8460a932a528eb79f # v2.3.11
+        with:
+          readme_path: 'README.md'
+          start_marker: '<!-- CONTRIBUTORS-START -->'
+          end_marker: '<!-- CONTRIBUTORS-END -->'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update Sponsors
+        uses: JamesIves/github-sponsors-readme-action@1a120c92d5067dafeaedb33916301fd61338883d # v1.5.6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          file: 'README.md'
+          marker: 'SPONSORS'
+          minimum: 0
